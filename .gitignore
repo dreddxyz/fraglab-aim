@@ -1,0 +1,6 @@
+registrations/
+*.exe
+*.pdb
+.vs/
+Thumbs.db
+.DS_Store

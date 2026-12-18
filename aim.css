@@ -114,3 +114,30 @@ h1, h2, h3, .brand, .hero-stats strong, .visual-label, .ticker, .stat-card stron
 .hero h1 { line-height:.97; letter-spacing:0; }
 @media(max-width:700px) { .hero h1 { font-size:clamp(50px, 16.3vw, 78px); } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+#aimLog { background:var(--panel); border:1px solid var(--line); margin-bottom:22px; padding:24px; }
+.aim-log-head h3 { font:normal 30px/1.2 var(--display); margin:7px 0 0; }
+.aim-log-head > div:last-child { color:#b0b9b7; font:bold 10px var(--body); text-align:right; letter-spacing:1px; }
+#aimBest { display:block; font:normal 27px var(--display); color:var(--lime); margin-top:4px; }
+#aimEmpty { margin-top:16px; color:#b0b9b7; }
+#aimEmpty a { color:var(--orange); font-weight:bold; text-decoration:none; white-space:nowrap; }
+#aimHistory { padding:0; margin:0; font-variant-numeric:tabular-nums; }
+#aimColumns:not([hidden]), #aimHistory li {
+  display:grid;
+  grid-template-columns:1.55fr repeat(4,1fr);
+  align-items:center;
+  text-align:right;
+  padding:12px 0;
+  border-top:1px solid var(--line);
+}
+#aimColumns:not([hidden]) { color:#aab5b4; font-size:12px; margin-top:20px; }
+#aimLog span:first-child { text-align:left; }
+.personal-best span:nth-child(3) { color:var(--lime); font-weight:bold; }
+@media(max-width:600px) {
+  #aimLog { padding:14px; }
+  .aim-log-head h3 { font-size:22px; }
+  .aim-log-head > div:last-child { font-size:8px; max-width:110px; }
+  #aimBest { font-size:21px; }
+  #aimColumns:not([hidden]), #aimHistory li { font-size:11px; grid-template-columns:1.25fr 1fr 1fr 1fr; }
+  #aimLog span:last-child { display:none; }
+}
+

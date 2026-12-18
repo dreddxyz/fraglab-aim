@@ -145,6 +145,16 @@
 
     <section class="section progress-section" id="progress">
       <div class="section-head"><div><div class="eyebrow">04 / PERSONAL LOG</div><h2>Твой <em>прогресс</em></h2></div><div class="section-note">Фиксируй результат после игры.<br>Данные сохраняются в этом браузере.</div></div>
+      <div id="aimLog">
+        <div class="aim-log-head">
+          <div><div class="eyebrow">AIM LAB / 30</div><h3>Последние раунды</h3></div>
+          <div>ЛУЧШЕЕ ВРЕМЯ НА ЦЕЛЬ<strong id="aimBest">—</strong></div>
+        </div>
+        <div id="aimEmpty">Здесь появятся результаты последних 10 раундов. <a href="#aim">К мишеням ↗</a></div>
+        <div id="aimColumns" hidden><span>Дата и время</span><span>Раунд</span><span>На цель</span><span>Точность</span><span>Промахи</span></div>
+        <ol id="aimHistory" aria-label="Последние 10 раундов"></ol>
+      </div>
+
       <div class="stats-grid">
         <div class="stat-card"><span>ТВОЯ ЦЕЛЬ НА СЕССИЮ</span><strong>30<small> MIN</small></strong><p>Качество практики &gt; количество часов.</p></div>
         <div class="stat-card"><span>ВЫПОЛНЕНО СЕССИЙ</span><strong id="sessionsDone">0</strong><p>Заверши все 4 задачи тренировки.</p></div>

@@ -12,6 +12,57 @@
   const ticks = Array.from({length: limit}, () =>
     byId('aimTicks').appendChild(document.createElement('span')));
 
+  const historyKey = 'fraglab.aim.v1';
+  const displayDate = new Intl.DateTimeFormat('ru-RU', {
+    day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit'
+  });
+  const seconds = ms => (ms / 1000).toFixed(2).replace('.', ',') + ' с';
+
+  function readRounds() {
+    try {
+      const rows = JSON.parse(localStorage.getItem(historyKey) || '[]');
+      return rows.filter(r => r && Number.isFinite(r.time) && r.time > 0 &&
+        Number.isSafeInteger(r.misses) && r.misses >= 0 &&
+        Number.isFinite(r.date) && Number.isFinite(new Date(r.date).getTime())).slice(0, 10);
+    } catch { return []; }
+  }
+  let rounds = readRounds();
+
+  function renderRounds() {
+    const list = byId('aimHistory');
+    list.replaceChildren();
+    byId('aimEmpty').hidden = rounds.length !== 0;
+    byId('aimColumns').hidden = !rounds.length;
+    const best = Math.min(...rounds.map(r => r.time));
+    byId('aimBest').textContent = rounds.length ? Math.round(best / limit) + ' мс' : '—';
+    for (const round of rounds) {
+      const li = document.createElement('li');
+      if (round.time === best) li.className = 'personal-best';
+      const cells = [displayDate.format(round.date), seconds(round.time),
+        Math.round(round.time / limit) + ' мс', Math.round(100 * limit / (limit + round.misses)) + '%',
+        round.misses];
+      for (const value of cells) {
+        const cell = document.createElement('span');
+        cell.textContent = value;
+        li.appendChild(cell);
+      }
+      list.appendChild(li);
+    }
+  }
+
+  function record(time, misses) {
+    // One entry per completed round, newest first. Never write during play.
+    rounds = [{date: Date.now(), time, misses}, ...rounds].slice(0, 10);
+    try {
+      localStorage.setItem(historyKey, JSON.stringify(rounds));
+    } catch {
+      byId('aimState').textContent = 'Итог доступен до закрытия страницы';
+    }
+    renderRounds();
+  }
+  renderRounds();
+
+
   function place() {
     // Relative coordinates keep the whole target inside the field on resize.
     const inset = target.offsetWidth / 2 + 9;
@@ -93,8 +144,9 @@
     byId('aimResult').hidden = false;
     byId('aimScore').textContent = average;
     byId('aimDetails').textContent = 'На одну цель  /  ' +
-      (elapsed / 1000).toFixed(2).replace('.', ',') + ' с за раунд  /  ' + accuracy + '% точности';
+      seconds(elapsed) + ' за раунд  /  ' + accuracy + '% точности';
     byId('aimState').textContent = 'Все цели поражены';
+    record(elapsed, misses);
   });
 
   byId('aimStart').addEventListener('click', start);

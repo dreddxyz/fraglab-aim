@@ -1,0 +1,143 @@
+#aim { padding-block: 36px 48px; }
+#aim [hidden] { display: none; }
+.range-head, .range-bar, .range-foot, .aim-log-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.range-head { margin:0 0 24px; align-items:flex-end; }
+.range-head h2 { font-size:clamp(35px, 4vw, 52px); margin-top:8px; }
+.aim-link, #expandRange {
+  background:none;
+  color:var(--text);
+  border:0;
+  padding:10px 0;
+  font:700 12px var(--body);
+  text-decoration:none;
+  cursor:pointer;
+}
+.aim-link:hover, #expandRange:hover { color:var(--orange); }
+.range { background:var(--panel); border:1px solid #363b3d; display:flex; flex-direction:column; }
+.range-bar { padding:13px 24px; gap:clamp(20px,5vw,86px); justify-content:flex-start; }
+.metric { min-width:90px; font-variant-numeric:tabular-nums; line-height:1; }
+.metric span { display:block; font-size:10px; font-weight:bold; letter-spacing:1.6px; color:#abb4b3; margin-bottom:5px; }
+.metric strong { font:normal 28px/1 var(--display); }
+.metric small { color:#b5bcbb; font-size:14px; }
+#aimHits, .aim-result em { color:var(--orange); }
+#aimStop { color:#ff9665; margin-left:auto; }
+#expandRange { display:flex; }
+#aimStop[hidden] + #expandRange { margin-left:auto; }
+#aimTicks { display:flex; gap:3px; }
+#aimTicks span { flex:1; height:4px; background:#393f40; }
+#aimTicks .hit { background:var(--orange); }
+.arena {
+  height:clamp(310px,calc(100svh - 355px),610px);
+  position:relative;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  user-select:none;
+  touch-action:manipulation;
+  background-color:#101315;
+  background-image:linear-gradient(#8695950d 1px, transparent 1px),
+    linear-gradient(90deg, #8695950d 1px, transparent 1px),
+    radial-gradient(ellipse at center,#1d2225 0%,#101315 73%);
+  background-size:42px 42px,42px 42px,auto;
+  background-position:center;
+}
+.range:fullscreen .arena { height:auto; flex:1; }
+.arena.playing { cursor:crosshair; touch-action:none; }
+.scope {
+  position:absolute;
+  pointer-events:none;
+  width:min(390px,78vw,45svh);
+  aspect-ratio:1;
+  border-radius:50%;
+  border:1px dashed #626c6f5c;
+  box-shadow:0 0 0 40px #dce5e503, 0 0 0 80px #dce5e503;
+}
+.scope::after, .scope::before {
+  content:"";
+  position:absolute;
+  inset:16%;
+  border:1px solid #88939322;
+  border-radius:50%;
+}
+.scope::before { inset:34%; }
+.playing .scope { opacity:.25; }
+.bull {
+  display:block;
+  width:clamp(48px,4.7vw,68px);
+  aspect-ratio:1;
+  border:0;
+  padding:0;
+  border-radius:50%;
+  background:radial-gradient(circle,#fff6e8 0 14%,#ff6327 15% 41%,#151718 42% 50%,#ff7237 51% 69%,#ff9b67 70%);
+  box-shadow:0 0 0 1px #ff885b,0 0 36px #fa4a0b38;
+  cursor:crosshair;
+  -webkit-tap-highlight-color:transparent;
+}
+#aimTarget { position:absolute; transform:translate(-50%,-50%); }
+#aimStart { width:80px; cursor:pointer; margin:0 auto 24px; }
+#aimStart:hover { box-shadow:0 0 0 6px #ff632722,0 0 44px #ff5b184d; }
+.aim-intro,.aim-result { position:relative; text-align:center; padding:16px; }
+.aim-intro h3 { font:normal clamp(27px,3vw,38px)/1.15 var(--display); margin:0; }
+.aim-result h3 { font:normal 70px/1 var(--display); margin:12px 0 0; }
+.aim-result .eyebrow { color:var(--lime); justify-content:center; }
+.aim-intro p, .aim-result p { font:normal 15px/1.5 var(--body); color:#bec6c4; margin:8px 0 0; }
+.aim-result .btn { margin-top:22px; }
+.range-foot { padding:12px 24px; border-top:1px solid var(--line); font:600 12px var(--body); color:#c1cac8; }
+#aimState::before { content:""; display:inline-block; width:7px; height:7px; margin-right:9px; border-radius:50%; background:var(--lime); }
+@media(max-width:700px) {
+  #aim { padding-block:24px; }
+  .range-head { margin-bottom:18px; }
+  .range-head .aim-link { font-size:11px; }
+  .range-bar, .range-foot { padding:12px; gap:8px; }
+  .range-bar { justify-content:space-between; }
+  .metric { min-width:0; }
+  .metric strong { font-size:22px; }
+  .metric span { font-size:9px; letter-spacing:.5px; }
+  .metric small, #aimStop { font-size:11px; }
+  #aimStop, #aimStop[hidden] + #expandRange { margin-left:0; }
+  .arena { height:clamp(315px,53svh,530px); }
+  .aim-intro p,.aim-result p { font-size:13px; }
+  #aimTicks { gap:2px; }
+}
+@media(max-width:380px) {
+  .range-head .aim-link { max-width:76px; text-align:right; }
+  .range-bar { padding:10px 7px; gap:4px; }
+  .range-foot { font-size:11px; }
+}
+@media(max-height:500px) { .range:fullscreen .aim-result h3 { font-size:44px; } }
+/* Impact already has thick strokes. Avoid synthesizing a second bold face. */
+h1, h2, h3, .brand, .hero-stats strong, .visual-label, .ticker, .stat-card strong { font-synthesis:none; }
+.hero h1 { line-height:.97; letter-spacing:0; }
+@media(max-width:700px) { .hero h1 { font-size:clamp(50px, 16.3vw, 78px); } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+#aimLog { background:var(--panel); border:1px solid var(--line); margin-bottom:22px; padding:24px; }
+.aim-log-head h3 { font:normal 30px/1.2 var(--display); margin:7px 0 0; }
+.aim-log-head > div:last-child { color:#b0b9b7; font:bold 10px var(--body); text-align:right; letter-spacing:1px; }
+#aimBest { display:block; font:normal 27px var(--display); color:var(--lime); margin-top:4px; }
+#aimEmpty { margin-top:16px; color:#b0b9b7; }
+#aimEmpty a { color:var(--orange); font-weight:bold; text-decoration:none; white-space:nowrap; }
+#aimHistory { padding:0; margin:0; font-variant-numeric:tabular-nums; }
+#aimColumns:not([hidden]), #aimHistory li {
+  display:grid;
+  grid-template-columns:1.55fr repeat(4,1fr);
+  align-items:center;
+  text-align:right;
+  padding:12px 0;
+  border-top:1px solid var(--line);
+}
+#aimColumns:not([hidden]) { color:#aab5b4; font-size:12px; margin-top:20px; }
+#aimLog span:first-child { text-align:left; }
+.personal-best span:nth-child(3) { color:var(--lime); font-weight:bold; }
+@media(max-width:600px) {
+  #aimLog { padding:14px; }
+  .aim-log-head h3 { font-size:22px; }
+  .aim-log-head > div:last-child { font-size:8px; max-width:110px; }
+  #aimBest { font-size:21px; }
+  #aimColumns:not([hidden]), #aimHistory li { font-size:11px; grid-template-columns:1.25fr 1fr 1fr 1fr; }
+  #aimLog span:last-child { display:none; }
+}
+

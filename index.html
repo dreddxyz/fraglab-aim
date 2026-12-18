@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FRAGLAB — CS2 Training Hub</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="aim.css">
 </head>
 <body>
   <div class="grain"></div>
@@ -29,8 +30,8 @@
         <h1>PLAY SMART.<br><em>AIM SHARP.</em></h1>
         <p class="hero-text">Тренируй механику, принимай решения быстрее и превращай каждую катку в опыт. Твой личный тренировочный штаб для CS2.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#training">НАЧАТЬ ТРЕНИРОВКУ <span>↗</span></a>
-          <a class="btn btn-ghost" href="#progress">МОЙ ПРОГРЕСС</a>
+          <a class="btn btn-primary" href="#aim">АИМ-ТРЕНАЖЁР <span>↗</span></a>
+          <a class="btn btn-ghost" href="#training">ПЛАН ТРЕНИРОВКИ</a>
         </div>
         <div class="hero-stats">
           <div><strong>30<span>м</span></strong><small>ПЛАН НА СЕССИЮ</small></div>
@@ -52,6 +53,47 @@
     <section class="ticker" aria-label="Основные принципы">
       <span>✳ AIM</span><b>—</b><span>POSITIONING</span><b>—</b><span>UTILITY</span><b>—</b><span>GAME SENSE</span><b>—</b><span>REPEAT</span><b>—</b><span>✳ AIM</span>
     </section>
+
+    <section class="section" id="aim" aria-labelledby="aimTitle">
+      <div class="range-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> FRAGLAB / AIM LAB</div>
+          <h2 id="aimTitle">Аим-<em>тренажёр</em></h2>
+        </div>
+        <a class="aim-link" href="#progress">Мой прогресс ↗</a>
+      </div>
+      <div class="range" id="range">
+        <div class="range-bar">
+          <div class="metric"><span>ЦЕЛИ</span><strong id="aimHits">00</strong><small> / 30</small></div>
+          <div class="metric"><span>ТОЧНОСТЬ</span><strong id="aimRate">—</strong><small> %</small></div>
+          <div class="metric"><span>НА ЦЕЛЬ</span><strong id="aimAvg">—</strong><small> мс</small></div>
+          <button type="button" class="aim-link" id="aimStop" hidden>Прервать</button>
+          <button type="button" id="expandRange" aria-label="На весь экран" title="На весь экран" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/>
+            </svg>
+          </button>
+        </div>
+        <div id="aimTicks" aria-hidden="true"></div>
+        <div class="arena" id="arena">
+          <div class="scope" aria-hidden="true"></div>
+          <div class="aim-intro" id="aimIntro">
+            <button type="button" id="aimStart" class="bull" aria-label="Начать раунд"></button>
+            <h3>Нажми на мишень</h3>
+            <p id="aimHint">Попади в 30 целей как можно быстрее</p>
+          </div>
+          <button type="button" class="bull" id="aimTarget" aria-label="Мишень" tabindex="-1" hidden></button>
+          <div class="aim-result" id="aimResult" role="status" hidden>
+            <div class="eyebrow">РАУНД ЗАВЕРШЁН</div>
+            <h3><span id="aimScore"></span> <em>мс</em></h3>
+            <p id="aimDetails"></p>
+            <button class="btn btn-primary" type="button" id="aimAgain">ЕЩЁ РАУНД ↻</button>
+          </div>
+        </div>
+        <div class="range-foot"><span id="aimState" aria-live="polite">Готов к старту</span><span id="aimMiss">Промахи · 0</span></div>
+      </div>
+    </section>
+
 
     <section class="section" id="club"><div class="eyebrow">FRAGLAB / SESSION CLUB</div><h2>Клуб <em>тренировок</em></h2><p class="club-summary">План сессии: 4 этапа, от разминки до записи результатов.</p><button class="btn btn-primary" id="showPlan">Показать длительность</button><div class="club-tip"><p id="sessionTip" aria-live="polite">Выбери один навык для сегодняшней сессии.</p><button class="btn btn-outline" id="nextTip">Следующий совет</button></div><h3 id="week">Расписание недели</h3><div class="days"><a href="#day0">Понедельник</a><a href="#day1">Среда</a><a href="#day2">Пятница</a></div><div class="schedule"><article id="day0"><small>Понедельник · 18:00</small><h3>Разогрев</h3></article><article><small>Понедельник · 18:10</small><h3>Журнал целей</h3></article><article><small>Понедельник · 18:30</small><h3>Разбор записи</h3></article><article id="day1"><small>Среда · 18:00</small><h3>Повторение</h3></article><article><small>Среда · 18:10</small><h3>Игровая сессия</h3></article><article><small>Среда · 18:30</small><h3>Самооценка</h3></article><article id="day2"><small>Пятница · 18:00</small><h3>Разминка</h3></article><article><small>Пятница · 18:10</small><h3>Командная игра</h3></article><article><small>Пятница · 18:30</small><h3>Итоги недели</h3></article></div><form class="match-log" id="booking"><h3>Записаться на занятие</h3><div class="form-grid"><label>Имя<input name="name" required maxlength="80"></label><label>Электронная почта<input type="email" name="email" required maxlength="160"></label><label>Занятие<select name="session" required></select></label></div><button type="submit" class="btn btn-primary" disabled>Записаться</button><output id="bookingResult" aria-live="polite"></output></form></section>
     <section class="section" id="training">
@@ -76,13 +118,13 @@
       </div>
     </section>
 
-    <section class="section skill-section" id="aim">
+    <section class="section skill-section" id="skills">
       <div class="section-head">
         <div><div class="eyebrow">02 / SKILL MODULES</div><h2>Прокачай <em>механику</em></h2></div>
         <div class="section-note">Выбери слабое место —<br>и работай над ним целенаправленно.</div>
       </div>
       <div class="skill-grid">
-        <article class="skill-card aim-card"><div class="skill-top"><span>MODULE 01</span><span class="skill-symbol">⌖</span></div><div class="skill-art art-cross"><i></i><b></b></div><h3>AIM CONTROL</h3><p>Держи прицел на уровне головы, тренируй короткие флики и не зажимай без причины.</p><div class="skill-tags"><span>MICRO-FLICKS</span><span>HEAD LEVEL</span></div><a href="#training">В РАСПИСАНИЕ <b>↗</b></a></article>
+        <article class="skill-card aim-card"><div class="skill-top"><span>MODULE 01</span><span class="skill-symbol">⌖</span></div><div class="skill-art art-cross"><i></i><b></b></div><h3>AIM CONTROL</h3><p>Держи прицел на уровне головы, тренируй короткие флики и не зажимай без причины.</p><div class="skill-tags"><span>MICRO-FLICKS</span><span>HEAD LEVEL</span></div><a href="#aim">К МИШЕНЯМ <b>↗</b></a></article>
         <article class="skill-card"><div class="skill-top"><span>MODULE 02</span><span class="skill-symbol">⌁</span></div><div class="skill-art art-move"><div></div><i></i><b></b></div><h3>MOVEMENT</h3><p>Освой контр-стрейф: остановись перед выстрелом и контролируй выход из-за угла.</p><div class="skill-tags"><span>COUNTER-STRAFE</span><span>PEEKING</span></div><a href="#training">В РАСПИСАНИЕ <b>↗</b></a></article>
         <article class="skill-card"><div class="skill-top"><span>MODULE 03</span><span class="skill-symbol">◈</span></div><div class="skill-art art-map"><div class="map-lines"></div><span>A</span><b>B</b></div><h3>MAP KNOWLEDGE</h3><p>Запоминай тайминги, позиции и безопасные пути отхода. Думай на раунд вперёд.</p><div class="skill-tags"><span>ANGLES</span><span>ROTATIONS</span></div><a href="#utility">ИЗУЧИТЬ ГРАНАТЫ <b>↗</b></a></article>
         <article class="skill-card"><div class="skill-top"><span>MODULE 04</span><span class="skill-symbol">◉</span></div><div class="skill-art art-brain"><div></div><span>READ</span></div><h3>GAME SENSE</h3><p>Следи за экономикой, считай соперников и анализируй повторы вместо автопилота.</p><div class="skill-tags"><span>ECONOMY</span><span>DEMO REVIEW</span></div><a href="#progress">ОТСЛЕЖИВАТЬ <b>↗</b></a></article>
@@ -103,6 +145,16 @@
 
     <section class="section progress-section" id="progress">
       <div class="section-head"><div><div class="eyebrow">04 / PERSONAL LOG</div><h2>Твой <em>прогресс</em></h2></div><div class="section-note">Фиксируй результат после игры.<br>Данные сохраняются в этом браузере.</div></div>
+      <div id="aimLog">
+        <div class="aim-log-head">
+          <div><div class="eyebrow">AIM LAB / 30</div><h3>Последние раунды</h3></div>
+          <div>ЛУЧШЕЕ ВРЕМЯ НА ЦЕЛЬ<strong id="aimBest">—</strong></div>
+        </div>
+        <div id="aimEmpty">Здесь появятся результаты последних 10 раундов. <a href="#aim">К мишеням ↗</a></div>
+        <div id="aimColumns" hidden><span>Дата и время</span><span>Раунд</span><span>На цель</span><span>Точность</span><span>Промахи</span></div>
+        <ol id="aimHistory" aria-label="Последние 10 раундов"></ol>
+      </div>
+
       <div class="stats-grid">
         <div class="stat-card"><span>ТВОЯ ЦЕЛЬ НА СЕССИЮ</span><strong>30<small> MIN</small></strong><p>Качество практики &gt; количество часов.</p></div>
         <div class="stat-card"><span>ВЫПОЛНЕНО СЕССИЙ</span><strong id="sessionsDone">0</strong><p>Заверши все 4 задачи тренировки.</p></div>
@@ -125,5 +177,7 @@
   </main>
   <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">F<span>+</span></span><span class="brand-name">FRAG<span>LAB</span><small>CS2 TRAINING HUB</small></span></a><p>TRAIN WITH PURPOSE. PLAY WITH CONFIDENCE.</p><a href="#home" class="back-top">НАВЕРХ ↑</a></footer>
   <script src="script.js"></script>
-<script src="club.js"></script></body>
+  <script src="club.js"></script>
+  <script src="aim.js"></script>
+</body>
 </html>

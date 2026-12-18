@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -83,7 +83,7 @@ class FragLabServer
                 if (request[0] == "GET") {
                     if (path == "/api/sessions") { Json(stream,200,Sessions); return; }
                     if (path == "/") path = "/index.html";
-                    if (Regex.IsMatch(path, @"^/(index\.html|club\.js|script\.js|style\.css)$")) {
+                    if (Regex.IsMatch(path, @"^/(index\.html|club\.js|aim\.js|aim\.css|script\.js|style\.css)$")) {
                         string file = Path.Combine(Root,path.Substring(1));
                         if (File.Exists(file)) {
                             var types = new Dictionary<string,string> { {".html","text/html; charset=utf-8"},

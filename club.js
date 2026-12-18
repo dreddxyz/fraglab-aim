@@ -41,4 +41,8 @@ booking.addEventListener('submit', async event => {
   } catch (error) { feedback.textContent = error.message; }
   finally { button.disabled = false; }
 });
-loadSessions().catch(() => { feedback.textContent = 'Запустите сайт через start.cmd и обновите страницу.'; });
+if (location.protocol === 'file:') {
+  feedback.textContent = 'Для записи в клуб откройте FragLabServer.exe.';
+} else {
+  loadSessions().catch(() => { feedback.textContent = 'Не удалось получить расписание. Проверьте запуск FragLabServer.exe.'; });
+}

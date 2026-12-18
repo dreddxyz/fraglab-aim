@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FRAGLAB — CS2 Training Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="FragLab главная">
+      <span class="brand-mark">F<span>+</span></span>
+      <span class="brand-name">FRAG<span>LAB</span><small>CS2 TRAINING HUB</small></span>
+    </a>
+    <nav>
+      <a href="#training">Тренировки</a>
+      <a href="#club">Клуб</a><a href="#aim">Аим</a>
+      <a href="#utility">Гранаты</a>
+      <a href="#progress">Прогресс</a>
+    </nav>
+    <div class="top-status"><i></i> TRAINING MODE <span>v.02</span></div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT RANK STARTS HERE</div>
+        <h1>PLAY SMART.<br><em>AIM SHARP.</em></h1>
+        <p class="hero-text">Тренируй механику, принимай решения быстрее и превращай каждую катку в опыт. Твой личный тренировочный штаб для CS2.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#training">НАЧАТЬ ТРЕНИРОВКУ <span>↗</span></a>
+          <a class="btn btn-ghost" href="#progress">МОЙ ПРОГРЕСС</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>30<span>м</span></strong><small>ПЛАН НА СЕССИЮ</small></div>
+          <div><strong>04</strong><small>КЛЮЧЕВЫХ НАВЫКА</small></div>
+          <div><strong>100<span>%</span></strong><small>ФОКУС НА РОСТ</small></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Абстрактная игровая сцена">
+        <div class="visual-grid"></div>
+        <div class="crosshair"><span></span><i></i></div>
+        <div class="visual-ring ring-one"></div><div class="visual-ring ring-two"></div>
+        <div class="visual-label label-top">FIELD / 01 <b>ACTIVE</b></div>
+        <div class="visual-label label-bottom"><span>PRECISION</span><strong>IS A HABIT.</strong></div>
+        <div class="visual-coordinate">45° 12' 08" N<br>TRAINING FACILITY</div>
+        <div class="orange-slash"></div>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="Основные принципы">
+      <span>✳ AIM</span><b>—</b><span>POSITIONING</span><b>—</b><span>UTILITY</span><b>—</b><span>GAME SENSE</span><b>—</b><span>REPEAT</span><b>—</b><span>✳ AIM</span>
+    </section>
+
+    <section class="section" id="club"><div class="eyebrow">FRAGLAB / SESSION CLUB</div><h2>Клуб <em>тренировок</em></h2><p class="club-summary">План сессии: 4 этапа, от разминки до записи результатов.</p><button class="btn btn-primary" id="showPlan">Показать длительность</button><div class="club-tip"><p id="sessionTip" aria-live="polite">Выбери один навык для сегодняшней сессии.</p><button class="btn btn-outline" id="nextTip">Следующий совет</button></div><h3 id="week">Расписание недели</h3><div class="days"><a href="#day0">Понедельник</a><a href="#day1">Среда</a><a href="#day2">Пятница</a></div><div class="schedule"><article id="day0"><small>Понедельник · 18:00</small><h3>Разогрев</h3></article><article><small>Понедельник · 18:10</small><h3>Журнал целей</h3></article><article><small>Понедельник · 18:30</small><h3>Разбор записи</h3></article><article id="day1"><small>Среда · 18:00</small><h3>Повторение</h3></article><article><small>Среда · 18:10</small><h3>Игровая сессия</h3></article><article><small>Среда · 18:30</small><h3>Самооценка</h3></article><article id="day2"><small>Пятница · 18:00</small><h3>Разминка</h3></article><article><small>Пятница · 18:10</small><h3>Командная игра</h3></article><article><small>Пятница · 18:30</small><h3>Итоги недели</h3></article></div><form class="match-log" id="booking"><h3>Записаться на занятие</h3><div class="form-grid"><label>Имя<input name="name" required maxlength="80"></label><label>Электронная почта<input type="email" name="email" required maxlength="160"></label><label>Занятие<select name="session" required></select></label></div><button type="submit" class="btn btn-primary" disabled>Записаться</button><output id="bookingResult" aria-live="polite"></output></form></section>
+    <section class="section" id="training">
+      <div class="section-head">
+        <div><div class="eyebrow">01 / DAILY ROUTINE</div><h2>План <em>тренировки</em></h2></div>
+        <div class="section-note">Выполняй по порядку.<br>Стабильность важнее марафонов.</div>
+      </div>
+      <div class="routine-layout">
+        <div class="routine-list" id="routineList">
+          <label class="routine-card"><input type="checkbox" data-min="5"><span class="routine-number">01</span><span class="routine-icon">⌖</span><span class="routine-info"><b>Разогрев аима</b><small>Боты / Aim Botz · контроль прицела</small></span><span class="routine-time">05 MIN</span><span class="checkmark">✓</span></label>
+          <label class="routine-card"><input type="checkbox" data-min="10"><span class="routine-number">02</span><span class="routine-icon">⊹</span><span class="routine-info"><b>Микрофлики и трекинг</b><small>Точность первого выстрела</small></span><span class="routine-time">10 MIN</span><span class="checkmark">✓</span></label>
+          <label class="routine-card"><input type="checkbox" data-min="10"><span class="routine-number">03</span><span class="routine-icon">◈</span><span class="routine-info"><b>Deathmatch</b><small>Префайры, контр-стрейф, дуэли</small></span><span class="routine-time">10 MIN</span><span class="checkmark">✓</span></label>
+          <label class="routine-card"><input type="checkbox" data-min="5"><span class="routine-number">04</span><span class="routine-icon">⌁</span><span class="routine-info"><b>Разбор одного раунда</b><small>Почему выиграл / проиграл дуэль?</small></span><span class="routine-time">05 MIN</span><span class="checkmark">✓</span></label>
+        </div>
+        <aside class="routine-progress">
+          <div class="progress-top"><span>SESSION STATUS</span><span id="routineCount">0 / 4</span></div>
+          <div class="big-progress"><strong id="routinePercent">0<small>%</small></strong><div class="progress-circle"><svg viewBox="0 0 120 120"><circle class="circle-bg" cx="60" cy="60" r="50"/><circle class="circle-value" id="circleValue" cx="60" cy="60" r="50"/></svg><span>GO</span></div></div>
+          <div class="progress-bar"><span id="routineBar"></span></div>
+          <p id="routineMessage">Отметь первую задачу, чтобы начать сессию.</p>
+          <button class="btn btn-outline" id="resetRoutine">СБРОСИТЬ СЕССИЮ ↻</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section skill-section" id="aim">
+      <div class="section-head">
+        <div><div class="eyebrow">02 / SKILL MODULES</div><h2>Прокачай <em>механику</em></h2></div>
+        <div class="section-note">Выбери слабое место —<br>и работай над ним целенаправленно.</div>
+      </div>
+      <div class="skill-grid">
+        <article class="skill-card aim-card"><div class="skill-top"><span>MODULE 01</span><span class="skill-symbol">⌖</span></div><div class="skill-art art-cross"><i></i><b></b></div><h3>AIM CONTROL</h3><p>Держи прицел на уровне головы, тренируй короткие флики и не зажимай без причины.</p><div class="skill-tags"><span>MICRO-FLICKS</span><span>HEAD LEVEL</span></div><a href="#training">В РАСПИСАНИЕ <b>↗</b></a></article>
+        <article class="skill-card"><div class="skill-top"><span>MODULE 02</span><span class="skill-symbol">⌁</span></div><div class="skill-art art-move"><div></div><i></i><b></b></div><h3>MOVEMENT</h3><p>Освой контр-стрейф: остановись перед выстрелом и контролируй выход из-за угла.</p><div class="skill-tags"><span>COUNTER-STRAFE</span><span>PEEKING</span></div><a href="#training">В РАСПИСАНИЕ <b>↗</b></a></article>
+        <article class="skill-card"><div class="skill-top"><span>MODULE 03</span><span class="skill-symbol">◈</span></div><div class="skill-art art-map"><div class="map-lines"></div><span>A</span><b>B</b></div><h3>MAP KNOWLEDGE</h3><p>Запоминай тайминги, позиции и безопасные пути отхода. Думай на раунд вперёд.</p><div class="skill-tags"><span>ANGLES</span><span>ROTATIONS</span></div><a href="#utility">ИЗУЧИТЬ ГРАНАТЫ <b>↗</b></a></article>
+        <article class="skill-card"><div class="skill-top"><span>MODULE 04</span><span class="skill-symbol">◉</span></div><div class="skill-art art-brain"><div></div><span>READ</span></div><h3>GAME SENSE</h3><p>Следи за экономикой, считай соперников и анализируй повторы вместо автопилота.</p><div class="skill-tags"><span>ECONOMY</span><span>DEMO REVIEW</span></div><a href="#progress">ОТСЛЕЖИВАТЬ <b>↗</b></a></article>
+      </div>
+    </section>
+
+    <section class="utility-section" id="utility">
+      <div class="utility-copy"><div class="eyebrow">03 / UTILITY LAB</div><h2>Гранаты — это<br><em>информация.</em></h2><p>Не учи всё сразу. Выбери карту и освой по одной полезной гранате за тренировку: дым для прохода, флеш для выхода, молотов для выбивания позиции.</p><div class="utility-tip"><span>FIELD NOTE</span><p>Перед броском спроси себя: <b>что эта граната даст команде?</b></p></div></div>
+      <div class="utility-panel">
+        <div class="panel-header"><span>UTILITY CHECKLIST</span><span class="live-dot">PRACTICE</span></div>
+        <label class="utility-item"><input type="checkbox"><span class="grenade smoke">S</span><span><b>Smoke</b><small>Закрывает обзор и режет линии прострела</small></span><span class="utility-type">CONTROL</span></label>
+        <label class="utility-item"><input type="checkbox"><span class="grenade flash">F</span><span><b>Flashbang</b><small>Подготовь выход, предупреди тиммейта</small></span><span class="utility-type">ENTRY</span></label>
+        <label class="utility-item"><input type="checkbox"><span class="grenade molly">M</span><span><b>Molotov / Incendiary</b><small>Вытесняет соперника с позиции</small></span><span class="utility-type">DENIAL</span></label>
+        <label class="utility-item"><input type="checkbox"><span class="grenade he">HE</span><span><b>HE Grenade</b><small>Урон по врагу, который не может уйти</small></span><span class="utility-type">DAMAGE</span></label>
+        <div class="utility-foot"><span id="utilityCount">0 / 4 изучено</span><span>ONE LINEUP AT A TIME ↗</span></div>
+      </div>
+    </section>
+
+    <section class="section progress-section" id="progress">
+      <div class="section-head"><div><div class="eyebrow">04 / PERSONAL LOG</div><h2>Твой <em>прогресс</em></h2></div><div class="section-note">Фиксируй результат после игры.<br>Данные сохраняются в этом браузере.</div></div>
+      <div class="stats-grid">
+        <div class="stat-card"><span>ТВОЯ ЦЕЛЬ НА СЕССИЮ</span><strong>30<small> MIN</small></strong><p>Качество практики &gt; количество часов.</p></div>
+        <div class="stat-card"><span>ВЫПОЛНЕНО СЕССИЙ</span><strong id="sessionsDone">0</strong><p>Заверши все 4 задачи тренировки.</p></div>
+        <div class="stat-card"><span>ГРАНАТЫ ИЗУЧЕНЫ</span><strong id="utilityDone">0<small> / 4</small></strong><p>Добавляй полезные раскидки в арсенал.</p></div>
+      </div>
+      <form class="match-log" id="matchForm">
+        <div class="log-title"><div><div class="eyebrow">MATCH REVIEW</div><h3>Записать матч</h3></div><span>+ NEW ENTRY</span></div>
+        <div class="form-grid">
+          <label>КАРТА<select id="mapName"><option>Mirage</option><option>Dust II</option><option>Inferno</option><option>Ancient</option><option>Nuke</option><option>Anubis</option><option>Overpass</option></select></label>
+          <label>РЕЗУЛЬТАТ<select id="matchResult"><option value="win">Победа</option><option value="loss">Поражение</option><option value="draw">Ничья</option></select></label>
+          <label>УБИЙСТВА<input id="kills" type="number" min="0" max="100" value="15" required></label>
+          <label>СМЕРТИ<input id="deaths" type="number" min="0" max="100" value="12" required></label>
+        </div>
+        <label class="review-label">ЧТО УЛУЧШИТЬ В СЛЕДУЮЩЕЙ ИГРЕ?<textarea id="reviewNote" rows="2" placeholder="Например: не пикать по одному, чаще использовать флеш..."></textarea></label>
+        <button class="btn btn-primary" type="submit">СОХРАНИТЬ РАЗБОР <span>↗</span></button>
+        <div class="log-feedback" id="logFeedback" aria-live="polite"></div>
+      </form>
+      <div class="history-wrap"><div class="history-head"><h3>Последние матчи</h3><button id="clearHistory" class="text-button" type="button">ОЧИСТИТЬ ИСТОРИЮ ×</button></div><div id="matchHistory" class="match-history"><p class="empty-history">Пока пусто. Добавь первый матч — анализ начинается с записи.</p></div></div>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">F<span>+</span></span><span class="brand-name">FRAG<span>LAB</span><small>CS2 TRAINING HUB</small></span></a><p>TRAIN WITH PURPOSE. PLAY WITH CONFIDENCE.</p><a href="#home" class="back-top">НАВЕРХ ↑</a></footer>
+  <script src="script.js"></script>
+<script src="club.js"></script></body>
+</html>
